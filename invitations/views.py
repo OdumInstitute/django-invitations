@@ -150,12 +150,15 @@ class AcceptInvite(SingleObjectMixin, View):
             # Redirect to sign-up since they might be able to register anyway.
             return redirect(self.get_signup_redirect())
 
-        # The invitation is valid.
-        # Mark it as accepted now if ACCEPT_INVITE_AFTER_SIGNUP is False.
-        if not app_settings.ACCEPT_INVITE_AFTER_SIGNUP:
-            accept_invitation(invitation=invitation,
-                              request=self.request,
-                              signal_sender=self.__class__)
+        #ODUM: Disabled marking as valid, so we can reuse the key. The flag that would do this only works alongside ALLAUTH it seems.
+        #      Code will have to call accept_invitation manually, or delete the invitation
+
+        # # The invitation is valid.
+        # # Mark it as accepted now if ACCEPT_INVITE_AFTER_SIGNUP is False.
+        # if not app_settings.ACCEPT_INVITE_AFTER_SIGNUP:
+        #     accept_invitation(invitation=invitation,
+        #                       request=self.request,
+        #                       signal_sender=self.__class__)
 
         get_invitations_adapter().stash_verified_email(
             self.request, invitation.email)
